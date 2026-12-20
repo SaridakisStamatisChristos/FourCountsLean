@@ -14,3 +14,4 @@ import FourCountsLean
 #print axioms FourCounts.four_counts_full
 #print axioms FourCounts.prop51
 #print axioms FourCounts.three_counts_insufficient
+#print axioms FourCounts.at_most_three_counts_insufficient

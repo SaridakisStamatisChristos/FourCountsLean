@@ -40,3 +40,8 @@ axioms each main theorem depends on (`scripts/AxiomCheck.lean`). A green run wit
 `propext`, `Classical.choice` and `Quot.sound` means the stated results are machine-checked.
 
 Toolchain and Mathlib are pinned in `lean-toolchain` and `lakefile.toml`.
+
+## License
+
+Copyright 2026 Stamatis-Christos Saridakis.
+Licensed under the Apache License, Version 2.0 (the same license as Mathlib); see [`LICENSE`](LICENSE).

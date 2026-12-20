@@ -1,0 +1,26 @@
+name: Lean CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with Mathlib cache
+        uses: leanprover/lean-action@v1
+
+      - name: Reject sorry and admit
+        run: |
+          if grep -rnwE --include='*.lean' 'sorry|admit' FourCountsLean FourCountsLean.lean; then
+            echo "Found sorry/admit"; exit 1
+          fi
+
+      - name: Print axioms of the main theorems
+        run: |
+          lake env lean scripts/AxiomCheck.lean | tee axioms.txt
+          if grep -q sorryAx axioms.txt; then echo "sorryAx found"; exit 1; fi

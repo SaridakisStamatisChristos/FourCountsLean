@@ -12,67 +12,71 @@ variable {X : Type*} [Fintype X] [DecidableEq X] {ι : Type*} [Fintype ι]
 theorem extend_to_triple (k₁ k₂ k₃ : ℕ) (h₁ : 1 ≤ k₁) (h₂ : 1 ≤ k₂) (h₃ : 1 ≤ k₃) :
     ∃ p q r : ℕ, 1 ≤ p ∧ p < q ∧ q < r ∧
       ∀ k, (k = k₁ ∨ k = k₂ ∨ k = k₃) → (k = p ∨ k = q ∨ k = r) := by
-  first
-  | exact ⟨k₁, k₂, k₃, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₁, k₂, (k₁ + k₂ + k₃ + 1), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₁, k₂, (k₁ + k₂ + k₃ + 2), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₁, k₃, k₂, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₁, k₃, (k₁ + k₂ + k₃ + 1), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₁, k₃, (k₁ + k₂ + k₃ + 2), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₁, (k₁ + k₂ + k₃ + 1), k₂, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₁, (k₁ + k₂ + k₃ + 1), k₃, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₁, (k₁ + k₂ + k₃ + 1), (k₁ + k₂ + k₃ + 2), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₁, (k₁ + k₂ + k₃ + 2), k₂, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₁, (k₁ + k₂ + k₃ + 2), k₃, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₁, (k₁ + k₂ + k₃ + 2), (k₁ + k₂ + k₃ + 1), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₂, k₁, k₃, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₂, k₁, (k₁ + k₂ + k₃ + 1), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₂, k₁, (k₁ + k₂ + k₃ + 2), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₂, k₃, k₁, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₂, k₃, (k₁ + k₂ + k₃ + 1), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₂, k₃, (k₁ + k₂ + k₃ + 2), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₂, (k₁ + k₂ + k₃ + 1), k₁, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₂, (k₁ + k₂ + k₃ + 1), k₃, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₂, (k₁ + k₂ + k₃ + 1), (k₁ + k₂ + k₃ + 2), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₂, (k₁ + k₂ + k₃ + 2), k₁, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₂, (k₁ + k₂ + k₃ + 2), k₃, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₂, (k₁ + k₂ + k₃ + 2), (k₁ + k₂ + k₃ + 1), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₃, k₁, k₂, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₃, k₁, (k₁ + k₂ + k₃ + 1), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₃, k₁, (k₁ + k₂ + k₃ + 2), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₃, k₂, k₁, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₃, k₂, (k₁ + k₂ + k₃ + 1), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₃, k₂, (k₁ + k₂ + k₃ + 2), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₃, (k₁ + k₂ + k₃ + 1), k₁, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₃, (k₁ + k₂ + k₃ + 1), k₂, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₃, (k₁ + k₂ + k₃ + 1), (k₁ + k₂ + k₃ + 2), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₃, (k₁ + k₂ + k₃ + 2), k₁, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₃, (k₁ + k₂ + k₃ + 2), k₂, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨k₃, (k₁ + k₂ + k₃ + 2), (k₁ + k₂ + k₃ + 1), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 1), k₁, k₂, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 1), k₁, k₃, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 1), k₁, (k₁ + k₂ + k₃ + 2), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 1), k₂, k₁, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 1), k₂, k₃, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 1), k₂, (k₁ + k₂ + k₃ + 2), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 1), k₃, k₁, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 1), k₃, k₂, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 1), k₃, (k₁ + k₂ + k₃ + 2), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 1), (k₁ + k₂ + k₃ + 2), k₁, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 1), (k₁ + k₂ + k₃ + 2), k₂, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 1), (k₁ + k₂ + k₃ + 2), k₃, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 2), k₁, k₂, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 2), k₁, k₃, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 2), k₁, (k₁ + k₂ + k₃ + 1), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 2), k₂, k₁, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 2), k₂, k₃, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 2), k₂, (k₁ + k₂ + k₃ + 1), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 2), k₃, k₁, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 2), k₃, k₂, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 2), k₃, (k₁ + k₂ + k₃ + 1), by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 2), (k₁ + k₂ + k₃ + 1), k₁, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 2), (k₁ + k₂ + k₃ + 1), k₂, by omega, by omega, by omega, fun k hk => by omega⟩
-  | exact ⟨(k₁ + k₂ + k₃ + 2), (k₁ + k₂ + k₃ + 1), k₃, by omega, by omega, by omega, fun k hk => by omega⟩
+  rcases lt_trichotomy k₁ k₂ with h12 | h12 | h12 <;>
+    rcases lt_trichotomy k₁ k₃ with h13 | h13 | h13 <;>
+    rcases lt_trichotomy k₂ k₃ with h23 | h23 | h23 <;>
+    first
+    | (refine ⟨k₁, k₂, k₃, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₁, k₂, (k₁ + k₂ + k₃ + 1), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₁, k₂, (k₁ + k₂ + k₃ + 2), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₁, k₃, k₂, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₁, k₃, (k₁ + k₂ + k₃ + 1), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₁, k₃, (k₁ + k₂ + k₃ + 2), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₁, (k₁ + k₂ + k₃ + 1), k₂, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₁, (k₁ + k₂ + k₃ + 1), k₃, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₁, (k₁ + k₂ + k₃ + 1), (k₁ + k₂ + k₃ + 2), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₁, (k₁ + k₂ + k₃ + 2), k₂, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₁, (k₁ + k₂ + k₃ + 2), k₃, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₁, (k₁ + k₂ + k₃ + 2), (k₁ + k₂ + k₃ + 1), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₂, k₁, k₃, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₂, k₁, (k₁ + k₂ + k₃ + 1), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₂, k₁, (k₁ + k₂ + k₃ + 2), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₂, k₃, k₁, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₂, k₃, (k₁ + k₂ + k₃ + 1), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₂, k₃, (k₁ + k₂ + k₃ + 2), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₂, (k₁ + k₂ + k₃ + 1), k₁, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₂, (k₁ + k₂ + k₃ + 1), k₃, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₂, (k₁ + k₂ + k₃ + 1), (k₁ + k₂ + k₃ + 2), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₂, (k₁ + k₂ + k₃ + 2), k₁, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₂, (k₁ + k₂ + k₃ + 2), k₃, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₂, (k₁ + k₂ + k₃ + 2), (k₁ + k₂ + k₃ + 1), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₃, k₁, k₂, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₃, k₁, (k₁ + k₂ + k₃ + 1), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₃, k₁, (k₁ + k₂ + k₃ + 2), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₃, k₂, k₁, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₃, k₂, (k₁ + k₂ + k₃ + 1), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₃, k₂, (k₁ + k₂ + k₃ + 2), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₃, (k₁ + k₂ + k₃ + 1), k₁, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₃, (k₁ + k₂ + k₃ + 1), k₂, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₃, (k₁ + k₂ + k₃ + 1), (k₁ + k₂ + k₃ + 2), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₃, (k₁ + k₂ + k₃ + 2), k₁, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₃, (k₁ + k₂ + k₃ + 2), k₂, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨k₃, (k₁ + k₂ + k₃ + 2), (k₁ + k₂ + k₃ + 1), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 1), k₁, k₂, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 1), k₁, k₃, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 1), k₁, (k₁ + k₂ + k₃ + 2), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 1), k₂, k₁, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 1), k₂, k₃, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 1), k₂, (k₁ + k₂ + k₃ + 2), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 1), k₃, k₁, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 1), k₃, k₂, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 1), k₃, (k₁ + k₂ + k₃ + 2), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 1), (k₁ + k₂ + k₃ + 2), k₁, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 1), (k₁ + k₂ + k₃ + 2), k₂, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 1), (k₁ + k₂ + k₃ + 2), k₃, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 2), k₁, k₂, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 2), k₁, k₃, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 2), k₁, (k₁ + k₂ + k₃ + 1), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 2), k₂, k₁, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 2), k₂, k₃, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 2), k₂, (k₁ + k₂ + k₃ + 1), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 2), k₃, k₁, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 2), k₃, k₂, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 2), k₃, (k₁ + k₂ + k₃ + 1), ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 2), (k₁ + k₂ + k₃ + 1), k₁, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 2), (k₁ + k₂ + k₃ + 1), k₂, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | (refine ⟨(k₁ + k₂ + k₃ + 2), (k₁ + k₂ + k₃ + 1), k₃, ?_, ?_, ?_, fun k hk => ?_⟩ <;> omega)
+    | omega
 
 /-- **Corollary 2.2.** For every tree, every edge and every set of at most three positive
 counts `{k₁, k₂, k₃}` (repeats allowed), two weighted trees differing only in the length of

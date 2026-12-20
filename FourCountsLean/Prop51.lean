@@ -61,7 +61,7 @@ theorem Hdd_pos (p q r : ℝ) (hpq : p < q) (hqr : q < r) (t : ℝ) (ht0 : 0 < t
 
 theorem phiT_continuousOn (k : ℝ) (hk : 0 < k) : ContinuousOn (fun t => phiT t k) (Icc 0 1) := by
   have h1 : ContinuousOn (fun t : ℝ => 1 + t ^ k) (Icc 0 1) := fun t _ =>
-    (continuousAt_const.add (Real.continuousAt_rpow_const t k (Or.inr hk))).continuousWithinAt
+    (continuousAt_const.add (Real.continuousAt_rpow_const t k (Or.inr hk.le))).continuousWithinAt
   show ContinuousOn (fun t => Real.log (1 + t ^ k)) (Icc 0 1)
   refine ContinuousOn.log h1 fun t ht => ?_
   have : 0 ≤ t ^ k := Real.rpow_nonneg ht.1 k

@@ -4,3 +4,4 @@ import FourCountsLean.FourCounts
 import FourCountsLean.EdgeResponse
 import FourCountsLean.Tree
 import FourCountsLean.TreeMetric
+import FourCountsLean.Prop51

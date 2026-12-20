@@ -12,3 +12,4 @@ import FourCountsLean
 #print axioms FourCounts.same_splits
 #print axioms FourCounts.weight_eq
 #print axioms FourCounts.four_counts_full
+#print axioms FourCounts.prop51

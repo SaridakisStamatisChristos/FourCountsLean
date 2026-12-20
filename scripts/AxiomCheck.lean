@@ -6,3 +6,4 @@ import FourCountsLean
 #print axioms FourCounts.sideProb_unionLaw
 #print axioms FourCounts.keep_prob
 #print axioms FourCounts.edge_response
+#print axioms FourCounts.four_counts_tree

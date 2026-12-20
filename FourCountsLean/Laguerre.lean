@@ -26,12 +26,15 @@ theorem expSum_shift (S : Finset ℝ) (c : ℝ → ℝ) (s μ x : ℝ) :
 
 theorem hasDerivAt_expSum (S : Finset ℝ) (c : ℝ → ℝ) (s x : ℝ) :
     HasDerivAt (expSum S c s) (∑ t ∈ S, c t * (t - s) * Real.exp ((t - s) * x)) x := by
-  have h : HasDerivAt (fun y => ∑ t ∈ S, c t * Real.exp ((t - s) * y))
+  have h : HasDerivAt (∑ t ∈ S, fun y => c t * Real.exp ((t - s) * y))
       (∑ t ∈ S, c t * (Real.exp ((t - s) * x) * ((t - s) * 1))) x :=
     HasDerivAt.sum fun t _ =>
       (((hasDerivAt_id' x).const_mul (t - s)).exp).const_mul (c t)
-  have hfun : expSum S c s = fun y => ∑ t ∈ S, c t * Real.exp ((t - s) * y) := rfl
-  rw [hfun]
+  have hfun : (∑ t ∈ S, fun y => c t * Real.exp ((t - s) * y)) = expSum S c s := by
+    funext y
+    rw [Finset.sum_apply]
+    rfl
+  rw [hfun] at h
   convert h using 1
   refine Finset.sum_congr rfl fun t _ => ?_
   ring
@@ -70,7 +73,7 @@ theorem laguerre : ∀ (n : ℕ) (S : Finset ℝ), S.card = n → S.Nonempty →
       rw [hS1] at h1
       simp [expSum] at h1
       exact hc μ hμ h1
-  · have hTne : (S.erase μ).Nonempty := Finset.nonempty_iff_ne_empty.mpr hTe
+  · have hTne : (S.erase μ).Nonempty := Finset.ne_empty_iff_nonempty.mp hTe
     set c' : ℝ → ℝ := fun t => c t * (t - μ) with hc'
     have hc'ne : ∀ t ∈ S.erase μ, c' t ≠ 0 := by
       intro t ht
@@ -80,7 +83,7 @@ theorem laguerre : ∀ (n : ℕ) (S : Finset ℝ), S.card = n → S.Nonempty →
       intro y
       rw [(hasDerivAt_expSum S c μ y).deriv]
       unfold expSum
-      rw [Finset.sum_erase S (by simp)]
+      rw [Finset.sum_erase S (by simp [hc'])]
     have hdiff : Differentiable ℝ (expSum S c μ) :=
       fun y => (hasDerivAt_expSum S c μ y).differentiableAt
     obtain ⟨Z', hcard, hZ'⟩ := rolle_count (expSum S c μ) hdiff Z hZμ

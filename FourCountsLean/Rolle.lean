@@ -21,8 +21,8 @@ theorem rolle_count (f : ℝ → ℝ) (hf : Differentiable ℝ f) (Z : Finset �
         ∀ y ∈ Z', ∃ x ∈ Z, y < x := by
     intro Z
     induction Z using Finset.induction_on_max with
-    | h0 => intro _; exact ⟨∅, by simp, by simp, by simp⟩
-    | step a s has ih =>
+    | empty => intro _; exact ⟨∅, by simp, by simp, by simp⟩
+    | insert a s has ih =>
       intro hz
       have hs : ∀ x ∈ s, f x = 0 := fun x hx => hz x (mem_insert_of_mem hx)
       obtain ⟨Z', hcard, hder, hlt⟩ := ih hs

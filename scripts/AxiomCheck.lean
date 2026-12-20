@@ -7,3 +7,8 @@ import FourCountsLean
 #print axioms FourCounts.keep_prob
 #print axioms FourCounts.edge_response
 #print axioms FourCounts.four_counts_tree
+#print axioms FourCounts.exists_witness
+#print axioms FourCounts.split_iff
+#print axioms FourCounts.same_splits
+#print axioms FourCounts.weight_eq
+#print axioms FourCounts.four_counts_full

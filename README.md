@@ -21,9 +21,8 @@ Lean 4 / Mathlib formalization of parts of
 | Lemmas 6.1, 6.2 (one-side perturbations) | `FourCounts.sideProb_raise` | `Realize.lean` |
 | Proposition 6.3 (full-support realizing law) | `FourCounts.realLaw_pos`, `FourCounts.realLaw_sum`, `FourCounts.sideProb_realLaw` | `Realize.lean` |
 | **Theorem 2.1(c)**, including equal leaf inclusion probabilities for internal edges | `FourCounts.three_counts_insufficient` | `Realize.lean` |
+| **Corollary 2.2** (no set of at most three counts suffices) | `FourCounts.at_most_three_counts_insufficient` | `Corollary.lean` |
 
-Corollary 2.2 (no set of at most three counts suffices) follows from Theorem 2.1(c) by
-extending any such set to a triple; that one-line step is not stated separately.
 
 **Model.** A tree on leaf set `X` is a family of splits `A : ι → Finset X` (one side of each
 edge) that are nontrivial, pairwise distinct as splits, and pairwise compatible; the edges on

@@ -308,9 +308,9 @@ theorem sideProb_realLaw (A : ι → Finset X) {A0 : Finset X} {ε x y : ℝ} {z
         (y - sideProb (baseLaw A0 ε) A0ᶜ) * (if W = A0ᶜ then 1 else 0) := by
   have hw₁ : w₁ ∉ A0ᶜ := by rw [Finset.mem_compl, not_not]; exact H.hw₁
   have hw₂ : w₂ ∉ A0ᶜ := by rw [Finset.mem_compl, not_not]; exact H.hw₂
-  rw [← sideProb_raise A A0 z₁ z₂ H.hz₁ H.hz₂ hsz W hW,
-    ← sideProb_raise A A0ᶜ w₁ w₂ hw₁ hw₂ hsw W hW, sideProb_eq, sideProb_eq, sideProb_eq,
-    sideProb_eq, sum_realLaw]
+  rw [sideProb_eq (realLaw A0 ε x y z₁ z₂ w₁ w₂) W, sum_realLaw, ← sideProb_eq, ← sideProb_eq,
+    ← sideProb_eq, sideProb_raise A A0 z₁ z₂ H.hz₁ H.hz₂ hsz W hW,
+    sideProb_raise A A0ᶜ w₁ w₂ hw₁ hw₂ hsw W hW]
 
 theorem incl_raise (Y : Finset X) (z₁ z₂ x : X) (hz₁ : z₁ ∉ Y) (hz₂ : z₂ ∉ Y) (hz : z₁ ≠ z₂) :
     ∑ S ∈ univ.filter (fun S => x ∈ S), raise Y z₁ z₂ S = 0 := by
@@ -353,8 +353,8 @@ theorem three_counts_insufficient [DecidableEq ι] (A : ι → Finset X)
         ∀ x, incl μ x = incl μ' x) := by
   have hN := (NX_pos : 0 < NX X)
   set A0 := A e with hA0
-  have hne := (hnt e).1
-  have hcne := (hnt e).2
+  have hne : A0.Nonempty := (hnt e).1
+  have hcne : A0ᶜ.Nonempty := (hnt e).2
   -- Proposition 5.1 with bases below `η = 1 / (8 N)`
   have hp' : (0 : ℝ) < p := by exact_mod_cast hp
   have hpq' : (p : ℝ) < q := by exact_mod_cast hpq
@@ -369,13 +369,20 @@ theorem three_counts_insufficient [DecidableEq ι] (A : ι → Finset X)
   have hmb' : m ≤ b' := (min_le_right _ _).trans (min_le_right _ _)
   set ε := m / (2 * NX X) with hεdef
   have hε : 0 < ε := by positivity
-  have hεN : ε * NX X = m / 2 := by rw [hεdef]; field_simp; ring
+  have hεN : ε * NX X = m / 2 := by
+    rw [hεdef]
+    first
+    | (field_simp; ring)
+    | field_simp
   have hη1 : 1 / (8 * NX X) ≤ 1 / 8 := by
     rw [div_le_div_iff₀ (by positivity) (by norm_num)]
     have : (1 : ℝ) ≤ NX X := by
       unfold NX; exact_mod_cast Fintype.card_pos
     linarith
-  have hsmallη : 2 * (4 * (1 / (8 * NX X))) = 1 / (2 * NX X) := by field_simp; ring
+  have hsmallη : 4 * (1 / (8 * NX X)) = 1 / (2 * NX X) := by
+    first
+    | (field_simp; ring)
+    | field_simp
   -- perturbation points
   obtain ⟨z₁, z₂, hz₁, hz₂, hsz⟩ := exists_raise_points A hcomp A0 hne hcne
   obtain ⟨w₁, w₂, hw₁', hw₂', hsw⟩ := exists_raise_points A hcomp A0ᶜ hcne

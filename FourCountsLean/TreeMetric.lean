@@ -173,7 +173,7 @@ theorem quartet_term (Q : Finset X) (a a' b b' : X) (x : ℝ) :
       (if Sep Q a a' then x else 0) - (if Sep Q b b' then x else 0) =
     (if Induces Q a a' b b' then 2 * x else 0) - (if Induces Q a b a' b' then 2 * x else 0) := by
   by_cases ha : a ∈ Q <;> by_cases ha' : a' ∈ Q <;> by_cases hb : b ∈ Q <;>
-    by_cases hb' : b' ∈ Q <;> simp [ha, ha', hb, hb'] <;> ring
+    by_cases hb' : b' ∈ Q <;> simp [Sep, Induces, ha, ha', hb, hb'] <;> ring
 
 theorem phi_eq (A : ι → Finset X) (w : ι → ℝ) (a a' b b' : X) :
     phi A w a a' b b' = ∑ e, ((if Induces (A e) a a' b b' then 2 * w e else 0) -
@@ -324,7 +324,7 @@ theorem weight_eq (A : ι → Finset X) (w : ι → ℝ) (A' : ι' → Finset X)
             · exact hdf.2 (by rw [← hg, hgP, h, compl_compl])
           · rcases he' with h | h
             · exact hdf.2 (by rw [h, ← hgP, hg, compl_compl])
-            · exact hdf.1 (by rw [h, ← hgP, hg])
+            · exact hdf.1 (by rw [h, ← hgP, hg, compl_compl])
         have hgPc : A g ≠ Pᶜ := by
           intro hgP
           rcases hg with hg | hg
